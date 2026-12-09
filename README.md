@@ -1,5 +1,15 @@
 # Log Filter Viewer 🔍
 
+![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![Web Streamlit](https://img.shields.io/badge/Web-Streamlit-FF4B4B?logo=streamlit&logoColor=white)
+![單檔版 HTML + JS（零依賴）](https://img.shields.io/badge/%E5%96%AE%E6%AA%94%E7%89%88-HTML%20%2B%20JS%EF%BC%88%E9%9B%B6%E4%BE%9D%E8%B3%B4%EF%BC%89-E34F26?logo=html5&logoColor=white)
+![搜尋 regex](https://img.shields.io/badge/%E6%90%9C%E5%B0%8B-regex-555555)
+![測試 pytest](https://img.shields.io/badge/%E6%B8%AC%E8%A9%A6-pytest-0A9EDC?logo=pytest&logoColor=white)
+![CI GitHub Actions](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?logo=githubactions&logoColor=white)
+![License MIT](https://img.shields.io/badge/License-MIT-yellow)
+
+**技術標籤：** `Python 3.10+` `Streamlit` `regex` `單一 HTML 零依賴版` `JavaScript` `前後文合併顯示` `Log 過濾` `pytest` `GitHub Actions` `Windows` `MIT`
+
 > **專為工程師與維運團隊設計的日誌過濾檢視器 (Log Filter Viewer)**  
 > 同時提供 **Streamlit 現代 Web 版** 與 **零依賴單一 HTML 版**。解決傳統文字編輯器看大量 Log 時「搜尋關鍵字看不到前後文」以及「前後文重疊時行數重複印出」的痛點。
 
