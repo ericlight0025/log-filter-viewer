@@ -28,14 +28,13 @@ class SearchTimeout(TimeoutError):
 
 
 class _Deadline:
-    """每隔一批行檢查一次總時間預算，檢查成本遠低於逐行比對。"""
+    """逐行檢查總時間預算；單行最久可達 REGEX_LINE_TIMEOUT，隔一批行才檢查會讓總時間遠超過預算。"""
 
-    def __init__(self, what, limit=SEARCH_TIME_LIMIT, every=2048):
-        self.what, self.deadline, self.every, self.count = what, time.monotonic() + limit, every, 0
+    def __init__(self, what):
+        self.what, self.deadline = what, time.monotonic() + SEARCH_TIME_LIMIT
 
     def tick(self):
-        self.count += 1
-        if self.count % self.every == 0 and time.monotonic() > self.deadline:
+        if time.monotonic() > self.deadline:
             raise SearchTimeout(self.what)
 SEPARATOR_TEXT = "-" * 70
 
@@ -191,7 +190,7 @@ def build_highlighter(terms, use_regex=False, case_sensitive=False):
     else:
         combined = re.compile(source, 0 if case_sensitive else re.IGNORECASE)
         find_all = combined.finditer
-    deadline = _Deadline("高亮", every=256) if use_regex else None
+    deadline = _Deadline("高亮") if use_regex else None
 
     def highlight(raw_text):
         out = []

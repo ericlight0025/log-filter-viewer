@@ -110,6 +110,24 @@ def test_catastrophic_regex_times_out(monkeypatch):
         find_matches(lines, [None] * len(lines), [evil], False, use_regex=True)
 
 
+def test_time_budget_is_checked_on_every_line(monkeypatch):
+    import itertools
+    from types import SimpleNamespace
+
+    import log_search
+    # 假時鐘每讀一次前進 1 秒，結果不受機器速度影響
+    clock = itertools.count()
+    monkeypatch.setattr(log_search, "time", SimpleNamespace(monotonic=lambda: next(clock)))
+    monkeypatch.setattr(log_search, "SEARCH_TIME_LIMIT", 5)
+    lines = ["ok"] * 20
+    with pytest.raises(log_search.SearchTimeout):
+        find_matches(lines, [None] * len(lines), ["ok"], False, use_regex=True)
+    highlight = build_highlighter([("ok", 0)], use_regex=True)
+    with pytest.raises(log_search.SearchTimeout):
+        for line in lines:
+            highlight(line)
+
+
 def test_regex_module_keeps_re_semantics():
     lines = ["ERROR x", "err", "Error: y"]
     times = [None] * 3
